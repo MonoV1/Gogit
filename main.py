@@ -22,7 +22,7 @@ def get_router_history(router_ip, username, password):
 
 if __name__ == "__main__":
     # Configurações do roteador
-    router_ip = input("Digite o IP do roteador (ex: 192.168.1.1): ")
+    router_ip = input("Digite o IP do roteador (ex: 192.168.0.0): ")
     username = input("Digite o nome de usuário: ")
     password = input("Digite a senha: ")
     
