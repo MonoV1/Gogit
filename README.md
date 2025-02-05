@@ -6,7 +6,7 @@ Uma ferramenta simples para acessar o histórico de logs do roteador.
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/monov1/routertool.git
+   git clone https://github.com/monov1/router-tool.git
    ```
 
 2. Instale as dependências:
