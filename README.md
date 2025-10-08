@@ -6,7 +6,7 @@ git para godot mobile
 
 1. Clone o repositório:
    ```bash
-   git clone 
+   git clone https://github.com/MonoV1/Gogit.git
    ```
 
 2. Torne executável:
