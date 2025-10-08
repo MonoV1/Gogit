@@ -67,7 +67,7 @@ gogit_menu() {
 		read -p "Escolha uma opção" opcao
 		case $opcao in
 			1)
-			cd Gogit
+			cd "$HOME/Gogit"
 			echo
 			read -p "Digite o caminho: " new_caminho
 			tail -n +2 "$caminhos" > temp.txt && mv temp.txt "$caminhos"
