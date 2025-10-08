@@ -11,7 +11,7 @@ git para godot mobile
 
 2. Torne executável:
    ```bash
-   pip install -r requirements.txt
+   chmod +x gogit.sh
    ```
 
 3. Execute o scrip:
