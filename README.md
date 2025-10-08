@@ -6,20 +6,19 @@ git para godot mobile
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/MonoV1/router-tool.git
+   git clone 
    ```
 
-2. Instale as dependências:
+2. Torne executável:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Execute o script:
+3. Execute o scrip:
    ```bash
-   python main.py
+   bash gogit.sh
    ```
 
 ## Requisitos
 
-- Python 3.x
-- Acesso ao roteador (IP, usuário e senha)
+termux atualizado
