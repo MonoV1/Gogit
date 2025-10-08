@@ -11,12 +11,12 @@ git para godot mobile
 
 2. Torne executável:
    ```bash
-   chmod +x gogit.sh
+   chmod +x Gogit/gogit.sh
    ```
 
 3. Execute o scrip:
    ```bash
-   bash gogit.sh
+   bash Gogit/gogit.sh
    ```
 
 ## Requisitos
