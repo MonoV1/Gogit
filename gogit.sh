@@ -33,7 +33,7 @@ gogit_menu() {
 	echo
 	echo -e "Caminho atual:" "${GREEN}$caminho${NC}"
 	echo
-	echo "[1]: Criar um commit"
+	echo "[1]: Criar um commit         [x]: Sair"
 	echo "[2]: Puxar atualização"
 	echo "[3]: Verificar status"
 	echo "[4]: Mudar caminho do projeto"
