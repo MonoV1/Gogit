@@ -102,7 +102,7 @@ gogit_menu() {
 
 		5)
 
-		git branch
+		git branch -a
 		echo
 		read -p "Escolha uma branch: " branch_alvo
 		echo
