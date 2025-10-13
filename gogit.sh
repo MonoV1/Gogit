@@ -6,7 +6,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
-
+#testw
 caminhos="$HOME/Gogit/caminhos.txt"
 
 gogit_menu() {
