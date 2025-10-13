@@ -13,15 +13,13 @@ caminhos="$HOME/Gogit/caminhos.txt"
 
 gogit_menu() {
 
-
 	#pega o caminho
 	caminho=$(head -n 1 "$caminhos")
+	cd "$caminho"
 	#pega o nome de usuário git
 	GET_USER=$(git config --global user.name)
 	#exibe a branch atual do usuario
 	current_branch=$(git branch --show-current 2>/dev/null || git rev-parse --abbrev-ref HEAD)
-	cd "$caminho"
-
 
 
 	gogit_logo
