@@ -7,7 +7,6 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
 #teste
-#caralho!
 caminhos="$HOME/Gogit/caminhos.txt"
 
 gogit_menu() {
@@ -15,11 +14,13 @@ gogit_menu() {
 	caminho=$(head -n 1 "$caminhos")
 	#pega o nome de usuário git
 	GET_USER=$(git config --global user.name)
-
+	#exibe a branch atual do usuario
+	current_branch=$(git branch --show-current)
 	cd "$caminho"
 
 	gogit_logo
 	echo -e "Usuário: ${ROXO}$GET_USER${NC}"
+	echo -e "Branch atual: ${YELLOW}$current_branch${NC}"
 	echo
 	echo -e "Caminho atual:" "${GREEN}$caminho${NC}"
 	echo
@@ -170,7 +171,6 @@ verifica_credenciais() {
 		gogit_menu
 	fi
 }
-
 
 
 
