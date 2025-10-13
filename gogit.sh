@@ -9,7 +9,13 @@ NC='\033[0m'
 #teste
 caminhos="$HOME/Gogit/caminhos.txt"
 
+
+
+
+
 gogit_menu() {
+
+
 	#pega o caminho
 	caminho=$(head -n 1 "$caminhos")
 	#pega o nome de usuário git
@@ -18,20 +24,25 @@ gogit_menu() {
 	current_branch=$(git branch --show-current)
 	cd "$caminho"
 
+
+
 	gogit_logo
+
 	echo -e "Usuário: ${ROXO}$GET_USER${NC}"
 	echo -e "Branch atual: ${YELLOW}$current_branch${NC}"
 	echo
 	echo -e "Caminho atual:" "${GREEN}$caminho${NC}"
 	echo
 	echo "[1]: Criar um commit"
-	echo "[2]: puxar atualização"
-	echo "[3]: verificar status"
+	echo "[2]: Puxar atualização"
+	echo "[3]: Verificar status"
 	echo "[4]: Mudar caminho do projeto"
-	echo "[5]: Sair"
+	echo "[5]: Mudar Branch"
 	echo
 	read -p "Escolha uma opção: " opcao
 	echo
+
+
 
 	case $opcao in
 		1)
@@ -42,7 +53,7 @@ gogit_menu() {
 
 		git add .
 		git commit -m "$msg"
-		git push origin main
+		git push
 
 		gogit_pergunta
 
@@ -50,7 +61,7 @@ gogit_menu() {
 
 		2)
 
-		git pull origin main
+		git pull
 
 		gogit_pergunta
 
@@ -73,7 +84,7 @@ gogit_menu() {
 		read -p "Escolha uma opção: " opcao
 		case $opcao in
 			1)
-			cd "$HOME/Gogit"
+			cd "$HOME/Gogit" #volta na pasta do programa para alterar o caminho
 			echo
 			read -p "Digite o caminho: " new_caminho
 
@@ -95,8 +106,17 @@ gogit_menu() {
 
 		5)
 
-		exit
+		git branch
 
+		read -p "Escolha uma branch: " branch_alvo
+
+		git switch "$branch_alvo"
+
+		gogit_pergunta
+
+		;;
+
+		x)exit
 		;;
 
 		*)
@@ -171,7 +191,6 @@ verifica_credenciais() {
 		gogit_menu
 	fi
 }
-
 
 
 gogit_logo() {
