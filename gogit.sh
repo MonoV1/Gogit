@@ -107,9 +107,9 @@ gogit_menu() {
 		5)
 
 		git branch
-
+		echo
 		read -p "Escolha uma branch: " branch_alvo
-
+		echo
 		git switch "$branch_alvo"
 
 		gogit_pergunta
