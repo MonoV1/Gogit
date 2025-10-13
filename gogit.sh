@@ -1,21 +1,25 @@
 #!/bin/bash
 
+ROXO='\e[35m'
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m'
-
+#testw
 caminhos="$HOME/Gogit/caminhos.txt"
 
 gogit_menu() {
-
+	#pega o caminho
 	caminho=$(head -n 1 "$caminhos")
+	#pega o nome de usuário git
+	GET_USER=$(git config --global user.name)
 
 	cd "$caminho"
 
 	gogit_logo
-
+	echo -e "Usuário: ${ROXO}$GET_USER${NC}"
+	echo
 	echo -e "Caminho atual:" "${GREEN}$caminho${NC}"
 	echo
 	echo "[1]: Criar um commit"
@@ -25,6 +29,7 @@ gogit_menu() {
 	echo "[5]: Sair"
 	echo
 	read -p "Escolha uma opção: " opcao
+	echo
 
 	case $opcao in
 		1)
@@ -60,16 +65,17 @@ gogit_menu() {
 
 		4)
 
-		echo
 		echo "[1]: Mudar"
 		echo "[2]: Voltar"
 		echo
-		read -p "Escolha uma opção" opcao
+		read -p "Escolha uma opção: " opcao
 		case $opcao in
 			1)
 			cd "$HOME/Gogit"
 			echo
 			read -p "Digite o caminho: " new_caminho
+
+			#altera o caminho no arquivo caminhos.txt
 			tail -n +2 "$caminhos" > temp.txt && mv temp.txt "$caminhos"
 			echo $new_caminho > $caminhos
 			gogit_menu
@@ -77,7 +83,10 @@ gogit_menu() {
 
 			2) gogit_menu ;;
 
-			*) echo -e "${RED}Invalido${NC}";;
+			*) echo -e "${RED}Invalido${NC}"
+			echo
+			gogit_pergunta
+			;;
 		esac
 
 		;;
@@ -90,8 +99,8 @@ gogit_menu() {
 
 		*)
 
-		 echo -e "${RED}invalido${NC}"
-
+		echo -e "${RED}invalido${NC}"
+		gogit_pergunta
 		;;
 	esac
 }
@@ -99,13 +108,12 @@ gogit_menu() {
 verifica_arquivo() {
 
 	if [ ! -f "$caminhos" ]; then
-		touch "$caminhos"
-		echo "arquivo criado"
+		touch "$caminhos" #cria o caminhos.txt se nao tiver
+
 		verifica_caminho
 
 	else
-		echo "o arquivo ja existe"
-		verifica_caminho
+		verifica_caminho #passa para a proxima função se o arquivo ja existir
 
 	fi
 
@@ -114,14 +122,16 @@ verifica_arquivo() {
 verifica_caminho() {
 
 	gogit_logo
+
+	#varifica se a primeria linha do arquivo caminhos.txt é vazia
 	if [ -z "$(head -n 1 "$caminhos" 2>/dev/null)" ]; then
 		echo "Seu caminho está vazio."
 		echo
 		read -p "Digite o caminho do seu projeto: " caminh
 		echo $caminh > $caminhos
-		gogit_menu
+		verifica_credenciais
 	else
-		gogit_menu
+		verifica_credenciais
 	fi
 }
 
@@ -144,6 +154,23 @@ gogit_pergunta() {
 		;;
 	esac
 }
+
+
+verifica_credenciais() {
+
+	#verifica se há credenciais GIT salvas
+	if [ -f "$HOME/.git-credentials" ] && [ -s "$HOME/.git-credentials" ]; then
+		gogit_menu
+
+	else
+
+		git config --global credential.helper store
+
+		gogit_menu
+	fi
+}
+
+
 
 
 gogit_logo() {
